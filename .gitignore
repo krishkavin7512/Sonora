@@ -1,0 +1,12 @@
+node_modules/
+bin/
+logs/
+
+# Secrets: the bot token lives in .env (see .env.example)
+.env
+.env.*
+!.env.example
+
+.vercel
+.DS_Store
+Thumbs.db
