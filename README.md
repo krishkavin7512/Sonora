@@ -342,7 +342,7 @@ src/
   lyrics.js      LRCLIB lookup and timed-lyrics parsing
   ui.js          every message the bot sends
   commands.js    the slash command definitions
-scripts/         yt-dlp download, auto-start install, profile picture
+scripts/         yt-dlp download, auto-start install, profile picture and bot-name changes
 tests/           node:test suites (offline + live)
 run-hidden.vbs   hidden launcher that restarts the bot if it crashes (Windows)
 ```
