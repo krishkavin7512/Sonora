@@ -104,14 +104,14 @@ async function handlePlay(interaction) {
 
   // A pasted link plays straight away.
   if (/^https?:\/\/\S+$/i.test(query)) {
-    const { tracks, playlistTitle, source, capped } = isSpotifyUrl(query)
+    const { tracks, playlistTitle, source, capped, collection } = isSpotifyUrl(query)
       ? await resolveSpotify(query, interaction.user.id)
       : await resolveUrl(query, interaction.user.id);
     if (!tracks.length) return interaction.editReply(ui.notice('⚠️ I found nothing playable at that link.'));
     const position = await queueTracks(guild, where.channel, interaction.channel, tracks);
     return interaction.editReply(
       playlistTitle
-        ? ui.addedPlaylist(playlistTitle, tracks, position, { source, capped })
+        ? ui.addedPlaylist(playlistTitle, tracks, position, { source, capped, collection })
         : ui.added(tracks[0], position),
     );
   }

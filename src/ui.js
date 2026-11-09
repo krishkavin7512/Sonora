@@ -73,14 +73,14 @@ export function added(track, position) {
   return { content: '', embeds: [trackEmbed(heading, track)], components: [] };
 }
 
-export function addedPlaylist(title, tracks, position, { source, capped } = {}) {
+export function addedPlaylist(title, tracks, position, { source, capped, collection = 'playlist' } = {}) {
   const total = tracks.reduce((sum, t) => sum + (t.duration ?? 0), 0);
   const notes = [];
   if (capped) notes.push(`Only the first ${tracks.length} songs were loaded (that's the most a link can give).`);
   if (source === 'Spotify') notes.push('Each song is found on YouTube Music just before it plays.');
   const embed = new EmbedBuilder()
     .setColor(COLOR)
-    .setAuthor({ name: `📃 ${source ? `${source} ` : ''}playlist added` })
+    .setAuthor({ name: `📃 ${source ? `${source} ` : ''}${collection} added` })
     .setDescription(
       `Added **${tracks.length}** songs from **${clean(title, 120)}** (${fmtDuration(total)} total).\n` +
         (position === 0 ? `Starting with ${trackLink(tracks[0])}.` : `They start at queue position ${position}.`) +

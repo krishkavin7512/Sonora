@@ -347,6 +347,7 @@ export async function resolveSpotify(url, requestedBy = null) {
     tracks,
     playlistTitle: entity.name ?? entity.title ?? 'Spotify playlist',
     source: 'Spotify',
+    collection: kind, // 'album' or 'playlist'
     capped: (entity.trackList ?? []).length >= MAX_PLAYLIST,
   };
 }

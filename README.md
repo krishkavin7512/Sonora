@@ -12,7 +12,7 @@ Built on discord.js with Discord's end-to-end-encrypted voice, YouTube Music sea
 ![Voice](https://img.shields.io/badge/Voice-DAVE_end--to--end_encrypted-7c3aed?style=for-the-badge&logo=discord&logoColor=white)
 ![YouTube Music](https://img.shields.io/badge/Search-YouTube_Music-FF0000?style=for-the-badge&logo=youtubemusic&logoColor=white)
 ![FFmpeg](https://img.shields.io/badge/Audio-yt--dlp_+_FFmpeg-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-32_passing-22c55e?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-33_passing-22c55e?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)
 
 <img src="docs/screenshots/hero.jpg" alt="Sonora banner" width="92%">
@@ -28,7 +28,7 @@ Built on discord.js with Discord's end-to-end-encrypted voice, YouTube Music sea
 
 | ⚡ Music starts | 🔎 Suggestions | 📃 Songs per playlist link | 🎛️ Panel buttons | 🧪 Tests | 💸 Cost |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **~3 s** after you pick | **~0.1 s** as you type | **100** (Spotify or YouTube) | **9** | **32** passing | **₹0** |
+| **~3 s** after you pick | **~0.1 s** as you type | **100** (Spotify or YouTube) | **9** | **33** passing | **₹0** |
 
 ---
 
@@ -250,13 +250,27 @@ Discord now requires its DAVE end-to-end encryption on voice calls, so bots with
 <a id="screenshots"></a>
 ## 📸 Screenshots
 
-| Suggestions while you type | Pick one of the top 3 |
+<div align="center">
+
+**The control panel**: one message with every control, and a progress bar that updates every second<br>
+<img src="docs/screenshots/panel.png" alt="Now-playing control panel with progress bar and buttons" width="620">
+
+<br>
+
+**Suggestions while you type** `/play`: 🔎 phrases open the top-3 menu, 🎵 songs play straight away<br>
+<img src="docs/screenshots/suggestions.png" alt="Search suggestions while typing /play" width="620">
+
+<br>
+
+| Pick one of the top 3 | A Spotify album |
 |:---:|:---:|
-| <img src="docs/screenshots/suggestions.jpg" alt="Search suggestions" width="100%"> | <img src="docs/screenshots/search.jpg" alt="Top-3 search menu" width="100%"> |
-| **The control panel** | **Karaoke** <sub>(lyrics blurred here for copyright)</sub> |
-| <img src="docs/screenshots/panel.jpg" alt="Now-playing control panel" width="100%"> | <img src="docs/screenshots/karaoke.jpg" alt="Karaoke mode" width="100%"> |
-| **A Spotify album** | **Lyrics** <sub>(blurred here for copyright)</sub> |
-| <img src="docs/screenshots/playlist.jpg" alt="Spotify album added" width="100%"> | <img src="docs/screenshots/lyrics.jpg" alt="Lyrics" width="100%"> |
+| <img src="docs/screenshots/search.png" alt="Top-3 search menu with buttons" width="400"> | <img src="docs/screenshots/playlist.png" alt="Spotify album added to the queue" width="400"> |
+| **Karaoke** <sub>(lyrics blurred here for copyright)</sub> | **Lyrics** <sub>(blurred here for copyright)</sub> |
+| <img src="docs/screenshots/karaoke.png" alt="Karaoke mode" width="400"> | <img src="docs/screenshots/lyrics.png" alt="Lyrics" width="400"> |
+
+<sub>Captured at 150% zoom as lossless PNGs.</sub>
+
+</div>
 
 ---
 
@@ -314,7 +328,7 @@ This starts the bot hidden every time you sign in, and adds **Start Sonora** / *
 ### Tests
 
 ```bash
-npm test                 # 27 offline tests
+npm test                 # 28 offline tests
 LIVE=1 npm test          # + 5 checks against YouTube Music, Spotify and LRCLIB (PowerShell: $env:LIVE=1; npm test)
 ```
 

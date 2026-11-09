@@ -137,3 +137,11 @@ test('playlist message mentions the 100-song cap and Spotify matching', () => {
   assert.match(text, /first 100 songs/);
   assert.match(text, /found on YouTube Music just before it plays/);
 });
+
+test('Spotify albums are called albums, and other playlists are called playlists', () => {
+  const tracks = [{ title: 'Alone Again', url: null, duration: 250 }];
+  const author = (opts) => json(ui.addedPlaylist('After Hours', tracks, 1, opts)).embeds[0].author.name;
+  assert.equal(author({ source: 'Spotify', collection: 'album' }), '📃 Spotify album added');
+  assert.equal(author({ source: 'Spotify', collection: 'playlist' }), '📃 Spotify playlist added');
+  assert.equal(author({}), '📃 playlist added');
+});
