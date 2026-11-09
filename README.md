@@ -363,6 +363,6 @@ run-hidden.vbs   hidden launcher that restarts the bot if it crashes (Windows)
 
 <div align="center">
 
-MIT License © 2026 Kavin Krish
+MIT License © 2026 Kavin Krish · [Terms of Service](TERMS.md) · [Privacy Policy](PRIVACY.md)
 
 </div>
