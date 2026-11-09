@@ -20,7 +20,7 @@ Sonora **does not** read ordinary chat messages (it doesn't request Discord's Me
 
 - **No database.** Queues, search results and lyrics live in memory and are gone when the bot restarts.
 - **A local log file** (`logs/bot.log`) on the operator's computer records the time, the username of whoever used
-  a command, the server name and the titles of songs played. It's used to fix problems, is never uploaded
+  a command, the server name and the titles of songs played. It's used to fix problems and is never uploaded
   anywhere. Once it passes 5 MB it becomes `logs/bot.old.log` (replacing the previous one) and a fresh log starts.
 
 ## Who else receives data
