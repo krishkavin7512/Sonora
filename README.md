@@ -7,6 +7,11 @@
 **Type a song → pick one of the top 3 → hear the studio recording, with a live control panel, autoplay and karaoke.**<br>
 Built on discord.js with Discord's end-to-end-encrypted voice, YouTube Music search, and yt-dlp + FFmpeg streaming.
 
+### 🌐 **[sonora-bot.vercel.app](https://sonora-bot.vercel.app)** · try it in your browser
+
+[![Add to Discord](https://img.shields.io/badge/Add_to_Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/oauth2/authorize?client_id=1568948605593591808&scope=bot+applications.commands&permissions=3165184)
+[![Download](https://img.shields.io/badge/Download-zip-e8590c?style=for-the-badge&logo=github&logoColor=white)](https://github.com/krishkavin7512/Sonora/archive/refs/heads/main.zip)
+
 ![Node.js](https://img.shields.io/badge/Node.js-22.12+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![discord.js](https://img.shields.io/badge/discord.js-v14-5865F2?style=for-the-badge&logo=discord&logoColor=white)
 ![Voice](https://img.shields.io/badge/Voice-DAVE_end--to--end_encrypted-7c3aed?style=for-the-badge&logo=discord&logoColor=white)
@@ -15,10 +20,10 @@ Built on discord.js with Discord's end-to-end-encrypted voice, YouTube Music sea
 ![Tests](https://img.shields.io/badge/Tests-33_passing-22c55e?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)
 
-<img src="docs/screenshots/hero.jpg" alt="Sonora banner" width="92%">
+<a href="https://sonora-bot.vercel.app"><img src="docs/screenshots/website.jpg" alt="The Sonora website: plays the song, not the video" width="92%"></a>
 
 **Runs on:** your own PC (Windows, macOS or Linux). Free, no server or paid API needed.<br>
-[The problem](#problem) · [What it does](#what) · [Features](#features) · [How it works](#how) · [Design decisions](#decisions) · [Screenshots](#screenshots) · [Run it](#run) · [Limits](#limits)
+[The problem](#problem) · [What it does](#what) · [Features](#features) · [How it works](#how) · [Design decisions](#decisions) · [Screenshots](#screenshots) · [Website](#website) · [Run it](#run) · [Limits](#limits)
 
 </div>
 
@@ -274,8 +279,27 @@ Discord now requires its DAVE end-to-end encryption on voice calls, so bots with
 
 ---
 
+<a id="website"></a>
+## 🌐 The website
+
+**[sonora-bot.vercel.app](https://sonora-bot.vercel.app)** lets people try Sonora before adding it.
+
+<div align="center">
+<img src="docs/screenshots/website-demo.jpg" alt="The working demo on the website, with the control panel and karaoke" width="92%">
+</div>
+
+- **A working demo.** Type in a pretend Discord channel, pick from the top 3 and use all 9 buttons, the queue and karaoke. Its five songs are made up, and the browser plays them note by note.
+- **A record you can press.** It plays The Weeknd's official album uploads in YouTube's own player. Nothing loads from YouTube until it's pressed.
+- **Both ways to get it.** Add the shared bot, or download it and follow four steps with commands to copy for Windows, Mac or Linux.
+
+It is plain HTML, CSS and JavaScript in [`site/`](site), with no build step. Vercel publishes it on every push. To run it locally: `python -m http.server 8012 --directory site`.
+
+---
+
 <a id="run"></a>
 ## 🚀 Run it
+
+**Just want to use it?** [Add the shared bot to your server](https://discord.com/oauth2/authorize?client_id=1568948605593591808&scope=bot+applications.commands&permissions=3165184). It runs on one PC, so it's offline when that PC is off. For music at any time, run your own copy:
 
 **You need:** [Node.js 22.12+](https://nodejs.org) and a Discord server where you can add bots.
 
@@ -305,7 +329,9 @@ Get yt-dlp into `bin/` (the bot keeps it updated after that):
 # Windows
 powershell -ExecutionPolicy Bypass -File scripts/get-yt-dlp.ps1
 # macOS / Linux
-curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o bin/yt-dlp && chmod +x bin/yt-dlp
+mkdir -p bin
+curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos -o bin/yt-dlp   # Linux: yt-dlp_linux
+chmod +x bin/yt-dlp
 ```
 
 Copy `.env.example` to `.env`, paste your token after `DISCORD_TOKEN=`, then:
@@ -344,6 +370,7 @@ src/
   commands.js    the slash command definitions
 scripts/         yt-dlp download, auto-start install, profile picture and bot-name changes
 tests/           node:test suites (offline + live)
+site/            the website (sonora-bot.vercel.app)
 run-hidden.vbs   hidden launcher that restarts the bot if it crashes (Windows)
 ```
 
