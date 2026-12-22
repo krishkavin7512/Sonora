@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sonora · A Discord music bot that plays the song, not the music video</title>
+  <meta name="description" content="Sonora is a free Discord music bot. Type a song, pick from three official recordings, and control it all from one message. Spotify links, autoplay, lyrics and karaoke included.">
+  <meta property="og:title" content="Sonora: plays the song, not the music video">
+  <meta property="og:description" content="A free Discord music bot with search as you type, Spotify links, autoplay, lyrics and karaoke.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sonora-bot.vercel.app/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ea5c10">
+  <link rel="icon" type="image/png" href="assets/img/avatar.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-loading">
+  <div class="loader" id="loader" aria-hidden="true"><div class="loader__inner"><div class="record"><span class="record__disc"></span><span class="record__sheen"></span><span class="record__label">S</span></div></div></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" id="progress"></div>
+
+  <header class="nav" id="nav">
+    <a href="#hero" class="brand" aria-label="Sonora home"><span class="brand__mark"></span>Sonora</a>
+    <nav class="nav__links" id="navLinks" aria-label="Sections"><span class="nav__pill"></span><a href="#try">Try it</a><a href="#versus">Why it's different</a><a href="#features">Features</a><a href="#get">Get Sonora</a><a href="#questions">Questions</a></nav>
+    <div class="nav__cta"><a class="btn btn--sm btn--primary" data-invite href="#get">Add to Discord</a></div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="wrap hero__grid">
+        <div>
+          <h1 class="hero__title" id="heroTitle">Plays the song, <em>not the video.</em></h1>
+          <p class="lead hero__lead">Sonora is a free Discord music bot. Ask for a song and you get the studio recording, without the music video's intro and sound effects.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" data-invite data-magnetic href="#get"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path fill="currentColor" d="M18.600 1.500A17 17 0 0 0 14.300 0l-.6 1.200a15.500 15.500 0 0 0-5.400 0L7.700 0a17 17 0 0 0-4.300 1.500C.7 5.600 0 9.600.3 13.500A17.300 17.300 0 0 0 5.600 16.300l1.200-1.800-1.900-.9.500-.4a12.200 12.200 0 0 0 11.200 0l.5.400-1.900.9 1.200 1.800a17.300 17.300 0 0 0 5.300-2.800c.4-4.500-.8-8.400-3.100-12zM7.400 11.200c-1 0-1.900-1-1.900-2.100S6.400 7 7.400 7s1.900 1 1.900 2.100-.8 2.100-1.900 2.100zm7.200 0c-1 0-1.900-1-1.900-2.100S13.600 7 14.600 7s1.900 1 1.900 2.100-.8 2.100-1.900 2.100z"/></svg>Add to Discord</a>
+            <a class="btn" data-download data-magnetic href="https://github.com/krishkavin7512/Sonora/archive/refs/heads/main.zip"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1v10m0 0 4-4m-4 4L4 7M1 13v3h14v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
+          </div>
+          <p class="hero__small">The bot you add here runs on its maker's PC, so it sleeps when that PC does. Download it to run your own.</p>
+        </div>
+        <div class="deck" id="deck">
+          <button class="record" id="record" aria-label="Play The Weeknd"><span class="record__disc"></span><span class="record__sheen"></span><span class="record__label" aria-hidden="true">S</span></button>
+          <svg class="arm" viewBox="0 0 120 260" aria-hidden="true"><circle cx="86" cy="31" r="24" fill="#2b0f1f"/><circle cx="86" cy="31" r="15" fill="#f6e3d3"/><path d="M86 31 78 150 46 214" fill="none" stroke="#f6e3d3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 211 40 202 25 233 43 242z" fill="#2b0f1f"/></svg>
+          <span class="deck__hint" id="hint" role="status">Press the record</span>
+          <div class="yt" id="yt" hidden>
+            <div class="yt__frame" id="ytFrame"><div id="ytPlayer"></div></div>
+            <div class="yt__bar"><div class="yt__txt"><b id="ytTitle"></b><span id="ytAlbum"></span></div>
+              <button id="ytPrev" aria-label="Previous song"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h2.500v12H2zM14 2v12L5.500 8z"/></svg></button>
+              <button id="ytNext" aria-label="Next song"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11.500 2H14v12h-2.500zM2 2v12l8.500-6z"/></svg></button>
+              <button id="ytClose" aria-label="Close the player"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="try">
+      <div class="wrap">
+        <div class="intro">
+          <h2 class="h2" data-reveal>Try it <em>right here.</em></h2>
+          <p class="lead" data-reveal>This is what using Sonora feels like. Type in the box, pick a song, then press every button.</p>
+        </div>
+        <div class="dc" data-reveal id="dc">
+          <aside class="dc__side" aria-label="Demo server">
+            <div class="dc__srv">Friday night</div>
+            <div class="dc__ch on"># music</div>
+            <div class="dc__ch"># general</div>
+            <div class="dc__ch v"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6v4h3l4 3V3L5 6zM11 5.500a3.500 3.500 0 0 1 0 5M12.700 3.500a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg>Lounge</div>
+            <div class="dc__in dc__you"><i>Y</i>you</div>
+            <div class="dc__in" id="inVoice" hidden><img src="assets/img/avatar.png" alt="" class="talk">Sonora</div>
+            <div class="dc__vol"><button id="mute" aria-pressed="false">Sound: on</button></div>
+          </aside>
+          <div class="dc__main">
+            <div class="dc__top"># music <span>a pretend channel, on this page only</span></div>
+            <div class="dc__log" id="log" role="log" aria-label="Demo chat"></div>
+            <div class="dc__box">
+              <ul class="sug" id="sug" role="listbox" aria-label="Song suggestions" hidden></ul>
+              <form class="dc__in2" id="form"><b>/play</b><input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Type a song, like rain or bus" aria-label="Song to play" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" maxlength="60"></form>
+            </div>
+          </div>
+        </div>
+        <p class="demo-note" data-reveal>The five demo songs are made up, and your browser plays them live, note by note. The real bot searches YouTube Music's whole catalogue.</p>
+      </div>
+    </section>
+
+    <section class="versus" id="versus">
+      <div class="wrap">
+        <div class="intro">
+          <h2 class="h2" data-reveal>Same request. <em>61 fewer seconds of extras.</em></h2>
+          <p class="lead" data-reveal>Most music bots search YouTube, so they often find the music video. Sonora searches the Songs section of YouTube Music. Here is what <code>/play blinding lights</code> gets from each.</p>
+        </div>
+        <div class="strip" data-reveal data-observe><div class="strip__h"><span>YouTube search: the official video</span><b>4:23</b></div><canvas class="wave" data-len="263" data-song="202" role="img" aria-label="A bar four minutes 23 seconds long, 61 seconds of it more than the song itself"></canvas></div>
+        <div class="strip" data-reveal data-observe><div class="strip__h"><span>Sonora: the album version</span><b>3:22</b></div><canvas class="wave" data-len="202" data-song="202" role="img" aria-label="A bar three minutes 22 seconds long, all of it the song"></canvas></div>
+        <p class="demo-note" data-reveal>The lengths are from the top result of each search. The waves are drawn for illustration, and the pale part shows how much longer the video is, not where its extra scenes fall.</p>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="intro"><h2 class="h2" data-reveal>What's on <em>the record.</em></h2></div>
+        <div class="sides">
+          <div class="side" data-reveal>
+            <h3>Side A: finding music</h3>
+            <div class="track"><i>A1</i><b>Search as you type</b><span>0.1 s</span><p>Suggestions appear in Discord while you're still typing the name.</p></div>
+            <div class="track"><i>A2</i><b>Pick from three</b><span>0.5 s</span><p>Three official recordings with artist, album and length. Only the person who searched can choose.</p></div>
+            <div class="track"><i>A3</i><b>Spotify links</b><span>100 songs</span><p>Paste a song, album or playlist and it plays the same songs. You don't need a Spotify account.</p></div>
+            <div class="track"><i>A4</i><b>YouTube and SoundCloud too</b><span>100 songs</span><p>Videos, playlists and YouTube Music links all work in the same command.</p></div>
+            <div class="track"><i>A5</i><b>Autoplay</b><span>on by default</span><p>When the queue runs out it keeps going with similar songs, and skips anything from the last 100.</p></div>
+          </div>
+          <div class="side" data-reveal style="--d:120">
+            <h3>Side B: listening together</h3>
+            <div class="track"><i>B1</i><b>One message runs it all</b><span>9 buttons</span><p>Pause, skip, stop, loop, shuffle and more, with a progress bar that moves every second.</p></div>
+            <div class="track"><i>B2</i><b>Karaoke</b><span>line by line</span><p>The current line in big text, in time with the music, for every song until you turn it off.</p></div>
+            <div class="track"><i>B3</i><b>Lyrics</b><span>/lyrics</span><p>Show the words to the whole channel, or press the button to see them privately.</p></div>
+            <div class="track"><i>B4</i><b>Encrypted voice</b><span>end to end</span><p>Sonora supports Discord's encrypted calls. It joins deafened, so it never hears anyone.</p></div>
+            <div class="track"><i>B5</i><b>Leaves quietly</b><span>5 min</span><p>It goes when everyone else has left, or after five minutes with nothing playing.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="speed" id="speed">
+      <div class="wrap">
+        <div class="intro"><h2 class="h2" data-reveal>From picking a song <em>to hearing it.</em></h2><p class="lead" data-reveal>Early versions left you sitting in silence. Timing every step showed where the wait came from. These bars fill in real time.</p></div>
+        <div class="lanes" data-observe>
+          <div><div class="lane__l"><span>First version</span><span class="big">9.7 s</span></div><div class="lane__t"><i style="--w:100%;--dur:9.7s"></i></div></div>
+          <div class="lane--now"><div class="lane__l"><span>Sonora now</span><span class="big">2.5 s</span></div><div class="lane__t"><i style="--w:25.8%;--dur:2.5s"></i></div></div>
+        </div>
+        <div class="fixes" data-reveal>
+          <p><b>A five-second pause, gone.</b> YouTube's usual player makes downloads wait. Sonora asks as a different player that doesn't.</p>
+          <p><b>Less reading ahead.</b> The audio converter used to load about 5 MB before starting. Now it starts with the first bytes.</p>
+          <p><b>Two jobs at once.</b> The song starts downloading while the bot is still joining your voice channel.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="get">
+      <div class="wrap">
+        <div class="intro"><h2 class="h2" data-reveal>Get Sonora</h2><p class="lead" data-reveal>Add the copy that's already running, or download it and run your own.</p></div>
+        <div class="ways">
+          <div class="way way--add" data-reveal>
+            <h3>Add it to your server</h3>
+            <p>Pick a server where you're allowed to add bots, join a voice channel and type <b>/play</b>.</p>
+            <a class="btn" data-invite href="#get">Add to Discord</a>
+            <p>It asks for five permissions:</p>
+            <ul class="perm"><li>See channels</li><li>Send messages</li><li>Embed links, for the player message</li><li>Connect to voice</li><li>Speak, to play the music</li></ul>
+            <p style="margin:18px 0 0"><b>It's only online while its maker's PC is on.</b> If Sonora shows as offline, that's why. For music any time, run your own copy.</p>
+            <figure class="shot"><img src="assets/img/search.webp" width="560" height="405" loading="lazy" alt="Sonora in Discord showing three songs that match blinding lights, with buttons to pick one"><figcaption>The real bot, answering /play blinding lights the weeknd</figcaption></figure>
+          </div>
+          <div class="way way--own" data-reveal style="--d:120">
+            <h3>Run your own copy</h3>
+            <p style="margin:0;color:var(--ink-2)">It's free, and the setup is four steps. You need <a href="https://nodejs.org" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-2)">Node.js 22.12</a> or newer.</p>
+            <div class="dlrow">
+              <a class="btn btn--primary" data-download href="https://github.com/krishkavin7512/Sonora/archive/refs/heads/main.zip">Download Sonora</a>
+              <div class="seg" id="os" role="group" aria-label="Your computer"><span class="tabs__pill"></span><button class="active" data-mode="win">Windows</button><button data-mode="mac">Mac</button><button data-mode="linux">Linux</button></div>
+            </div>
+            <ol class="steps">
+              <li><b>Make your bot on Discord</b><p>In the <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Developer Portal</a>, create an application. Under Bot, press Reset Token and copy it. Keep it private, because anyone who has it controls your bot.</p></li>
+              <li><b>Unzip and install</b><p id="s2">Open a terminal in the unzipped folder and run:</p><div class="cmd"><pre id="cInstall"></pre><button data-copy="cInstall">Copy</button></div></li>
+              <li><b>Add your token</b><p>This opens the settings file. Paste your token after <code>DISCORD_TOKEN=</code> and save.</p><div class="cmd"><pre id="cEnv"></pre><button data-copy="cEnv">Copy</button></div></li>
+              <li style="padding-bottom:0"><b>Start it and invite it</b><p>When it says “Sonora is ready”, make your invite link. The application ID is on the General Information page in the Developer Portal.</p><div class="cmd"><pre id="cStart">npm start</pre><button data-copy="cStart">Copy</button></div><form class="cmd" id="inv"><input id="appId" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="Your application ID" aria-label="Your application ID"><button>Make link</button></form><p id="invNote" role="status" style="margin:10px 0 0"></p></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions">
+      <div class="wrap">
+        <div class="intro"><h2 class="h2" data-reveal>Good to know</h2></div>
+        <div class="qa" data-reveal>
+          <details open><summary>Is it really free?</summary><p>Yes. There's no paid tier, no ads from the bot and no account to make. The code is open source under the MIT License.</p></details>
+          <details><summary>Why is it offline?</summary><p>The shared copy runs on one person's PC. When that PC is off or asleep, the bot is too. Running your own copy fixes that, as long as your computer stays on.</p></details>
+          <details><summary>Can I host it in the cloud?</summary><p>It's a poor fit. YouTube often blocks requests from data centres, so a home connection works much better.</p></details>
+          <details><summary>What does it know about me?</summary><p>It sees the commands you use, your username and which voice channel you're in. It doesn't read ordinary messages. A log on the computer running it records who played what. The <a href="https://github.com/krishkavin7512/Sonora/blob/main/PRIVACY.md" target="_blank" rel="noopener">privacy policy</a> has the details.</p></details>
+          <details><summary>Will it always find the lyrics?</summary><p>Not always. They come from LRCLIB, a free community database. Popular songs are well covered, and some regional songs are missing.</p></details>
+          <details><summary>Where does the music on this page come from?</summary><p>Press the big record and it plays The Weeknd's official album uploads in YouTube's own player. Nothing loads from YouTube until you press it. The five songs in the demo are made up.</p></details>
+          <details><summary>What are the limits?</summary><p>Up to 100 songs from one link, and one voice channel per server at a time. It's meant for listening with friends, not for public broadcasts. It relies on services that can change, so now and then something may need a fix.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="wrap">
+      <a class="mega-link" data-invite href="#get" data-reveal data-cursor="add">
+        <div class="mega-link__row">
+          <div class="mega-link__txt"><span class="roll"><span>Join voice.</span><span>Join voice.</span></span><br><span class="roll"><span>Type /play.</span><span>Type /play.</span></span></div>
+          <div class="mega-link__arrow"><svg width="40%" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </a>
+      <div class="foot"><div><a href="https://github.com/krishkavin7512/Sonora" target="_blank" rel="noopener">Source code</a> &nbsp; <a href="https://github.com/krishkavin7512/Sonora/blob/main/TERMS.md" target="_blank" rel="noopener">Terms</a> &nbsp; <a href="https://github.com/krishkavin7512/Sonora/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a> &nbsp; <a href="https://github.com/krishkavin7512/Sonora/issues" target="_blank" rel="noopener">Report a problem</a></div><div>Not made by or connected to Discord, YouTube, Spotify or any artist.</div></div>
+    </div>
+  </footer>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
